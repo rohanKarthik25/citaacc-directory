@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CITAACC Meet — Business Directory 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #0f1f3d;
+    --gold: #c9973a;
+    --gold-light: #f0c96e;
+    --cream: #faf7f2;
+    --border: #e8e1d5;
+    --muted: #7a7a8c;
+    --text: #1a1a2e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--navy);
+    padding: 64px 24px 52px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before, header::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(201,151,58,0.15);
+  }
+  header::before { width: 400px; height: 400px; top: -200px; left: -100px; }
+  header::after  { width: 300px; height: 300px; bottom: -150px; right: -60px; }
+
+  .badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 52px);
+    color: #fff;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+  }
+  header h1 span { color: var(--gold-light); }
+  .header-sub {
+    color: rgba(255,255,255,0.5);
+    font-size: 15px;
+    font-weight: 300;
+    margin-top: 12px;
+    letter-spacing: 0.3px;
+  }
+
+  .stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    margin-top: 36px;
+    flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--gold-light);
+    font-weight: 700;
+    display: block;
+  }
+  .stat-lbl {
+    font-size: 10px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 3px;
+    display: block;
+  }
+
+  /* MAIN */
+  main {
+    flex: 1;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 56px 24px 64px;
+    width: 100%;
+  }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 24px;
+    text-align: center;
+  }
+
+  /* CARDS */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin-bottom: 56px;
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 36px rgba(0,0,0,0.1);
+  }
+  .card-top-bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+  }
+  .card.html .card-top-bar { background: linear-gradient(90deg, #1a5fa8, #c9973a); }
+  .card.pdf  .card-top-bar { background: linear-gradient(90deg, #7b2d8b, #c9973a); }
+
+  .card-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+  }
+  .card.html .card-icon { background: #e8f0fa; }
+  .card.pdf  .card-icon { background: #f5eaf8; }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.3;
+  }
+  .card-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+    flex: 1;
+  }
+
+  .card-features {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .feat {
+    font-size: 12.5px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .feat::before { content: '✓'; color: var(--gold); font-weight: 700; }
+
+  .card-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--navy);
+    margin-top: 4px;
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+  }
+  .card-cta svg { transition: transform 0.2s; }
+  .card:hover .card-cta svg { transform: translateX(4px); }
+
+  /* INFO SECTION */
+  .info-section {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px 36px;
+  }
+  .info-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--navy);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    counter-reset: step;
+  }
+  .step {
+    display: flex;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid #f0ede8;
+  }
+  .step:last-child { border-bottom: none; }
+  .step-num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .step-content { flex: 1; }
+  .step-title { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 3px; }
+  .step-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .step-desc code {
+    background: #f0f0f5;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: var(--text);
+    font-family: 'Courier New', monospace;
+  }
+  .step-desc a {
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .step-desc a:hover { text-decoration: underline; }
+
+  .tip-box {
+    margin-top: 20px;
+    background: #fef9ee;
+    border: 1px solid #f0d898;
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: #7a5c10;
+    line-height: 1.6;
+  }
+  .tip-box strong { color: #5a3f08; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    background: #fff;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">Alumni Network</div>
+  <h1>CITAACC <span>Business Directory</span></h1>
+  <div class="header-sub">Meet Attendees · 31st January 2026 · Chennai</div>
+  <div class="stats-bar">
+    <div class="stat"><span class="stat-num">85</span><span class="stat-lbl">Attendees</span></div>
+    <div class="stat"><span class="stat-num">35+</span><span class="stat-lbl">Companies</span></div>
+    <div class="stat"><span class="stat-num">5</span><span class="stat-lbl">Decades</span></div>
+    <div class="stat"><span class="stat-num">2</span><span class="stat-lbl">Formats</span></div>
+  </div>
+</header>
+
+<main>
+  <p class="section-label">Choose a Format</p>
+
+  <div class="cards">
+
+    <!-- HTML Card -->
+    <a href="directory.html" class="card html">
+      <div class="card-top-bar"></div>
+      <div class="card-icon">🔍</div>
+      <div class="card-title">Interactive Directory</div>
+      <div class="card-desc">Browse, search, and filter all attendees by name, company, category, or city — right in your browser.</div>
+      <div class="card-features">
+        <div class="feat">Live search across all fields</div>
+        <div class="feat">Filter by CEO, CXO, Entrepreneur, etc.</div>
+        <div class="feat">Sort by name, batch year, or company</div>
+        <div class="feat">Clickable email & LinkedIn links</div>
+      </div>
+      <div class="card-cta">
+        Open Interactive Directory
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </div>
+    </a>
+
+    <!-- PDF Card -->
+    <a href="CITAACC_Business_Directory.pdf" target="_blank" class="card pdf">
+      <div class="card-top-bar"></div>
+      <div class="card-icon">🖨️</div>
+      <div class="card-title">Printer-Ready PDF</div>
+      <div class="card-desc">A professionally formatted PDF suitable for printing or sharing as an attachment — A4, print-optimised.</div>
+      <div class="card-features">
+        <div class="feat">A4 print-optimised layout</div>
+        <div class="feat">Cover page with summary stats</div>
+        <div class="feat">3-column card grid, sorted A–Z</div>
+        <div class="feat">Colour-coded by professional category</div>
+      </div>
+      <div class="card-cta">
+        Open PDF
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- Deploy Instructions -->
+  <div class="info-section">
+    <h2>🚀 How to Publish on GitHub Pages</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">Create a GitHub account (if you don't have one)</div>
+          <div class="step-desc">Go to <a href="https://github.com" target="_blank">github.com</a> and sign up for a free account.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">Create a new repository</div>
+          <div class="step-desc">Click <strong>New repository</strong>. Name it <code>citaacc-directory</code>. Set it to <strong>Public</strong>. Click <strong>Create repository</strong>.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-title">Upload the 3 files from the ZIP</div>
+          <div class="step-desc">Click <strong>uploading an existing file</strong> on the repo page. Drag and drop all 3 files: <code>index.html</code>, <code>directory.html</code>, and <code>CITAACC_Business_Directory.pdf</code>. Click <strong>Commit changes</strong>.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <div class="step-title">Enable GitHub Pages</div>
+          <div class="step-desc">Go to <strong>Settings → Pages</strong>. Under <em>Source</em>, select <strong>Deploy from a branch</strong>. Choose <code>main</code> branch and <code>/ (root)</code>. Click <strong>Save</strong>.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <div class="step-title">Your site is live!</div>
+          <div class="step-desc">After ~60 seconds, your directory will be live at:<br/><code>https://YOUR-USERNAME.github.io/citaacc-directory/</code></div>
+        </div>
+      </div>
+    </div>
+    <div class="tip-box">
+      <strong>💡 Tip:</strong> The site is static — no server needed. It works entirely in the browser, so it's fast, free, and requires zero maintenance. Share the link with any CITAACC member!
+    </div>
+  </div>
+</main>
+
+<footer>
+  CITAACC Meet · 31st January 2026 · For Internal Use Only
+</footer>
+
+</body>
+</html>

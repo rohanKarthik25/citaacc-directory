@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CITAACC Business Directory — 31st January 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #0f1f3d;
+    --gold: #c9973a;
+    --gold-light: #f0c96e;
+    --cream: #faf7f2;
+    --card-bg: #ffffff;
+    --border: #e8e1d5;
+    --text: #1a1a2e;
+    --muted: #7a7a8c;
+    --ceo: #7b2d8b;
+    --cxo: #1a5fa8;
+    --owner: #2e7d4f;
+    --senior: #b05820;
+    --other: #4a4a6a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--navy);
+    padding: 48px 40px 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 240px; height: 240px;
+    border: 1px solid rgba(201,151,58,0.18);
+    border-radius: 50%;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: -80px;
+    width: 320px; height: 320px;
+    border: 1px solid rgba(201,151,58,0.13);
+    border-radius: 50%;
+  }
+  .header-badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 2px;
+    margin-bottom: 18px;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    color: #fff;
+    font-size: clamp(26px, 4vw, 44px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+  }
+  header h1 span { color: var(--gold-light); }
+  .header-sub {
+    color: rgba(255,255,255,0.55);
+    font-size: 14px;
+    font-weight: 300;
+    margin-top: 10px;
+    letter-spacing: 0.5px;
+  }
+  .header-stats {
+    display: flex;
+    justify-content: center;
+    gap: 36px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--gold-light);
+    font-weight: 700;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* ── CONTROLS ── */
+  .controls {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 16px 40px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  }
+  .search-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 200px;
+  }
+  .search-wrap svg {
+    position: absolute;
+    left: 14px; top: 50%;
+    transform: translateY(-50%);
+    width: 16px; height: 16px;
+    stroke: var(--muted);
+  }
+  #search {
+    width: 100%;
+    padding: 10px 14px 10px 40px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--cream);
+    outline: none;
+    transition: border 0.2s;
+  }
+  #search:focus { border-color: var(--gold); background: #fff; }
+
+  .filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    padding: 7px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .filter-btn:hover { border-color: var(--gold); color: var(--text); }
+  .filter-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .sort-select {
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--text);
+    background: var(--cream);
+    outline: none;
+    cursor: pointer;
+  }
+
+  /* ── GRID ── */
+  .directory-wrap {
+    padding: 32px 40px 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .results-count {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .results-count strong { color: var(--text); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.08);
+  }
+  .card-accent {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .card.ceo .card-accent { background: var(--ceo); }
+  .card.cxo .card-accent { background: var(--cxo); }
+  .card.owner .card-accent { background: var(--owner); }
+  .card.senior .card-accent { background: var(--senior); }
+  .card.other .card-accent { background: var(--other); }
+
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .avatar {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .card.ceo .avatar { background: var(--ceo); }
+  .card.cxo .avatar { background: var(--cxo); }
+  .card.owner .avatar { background: var(--owner); }
+  .card.senior .avatar { background: var(--senior); }
+  .card.other .avatar { background: #4a4a6a; }
+
+  .card-name-wrap {}
+  .card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.3;
+  }
+  .card-year {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+    letter-spacing: 0.5px;
+  }
+
+  .card-body {}
+  .card-company {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+  .card-designation {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .card-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .tag {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+  .tag.cat-ceo { background: rgba(123,45,139,0.1); color: var(--ceo); }
+  .tag.cat-cxo { background: rgba(26,95,168,0.1); color: var(--cxo); }
+  .tag.cat-owner { background: rgba(46,125,79,0.1); color: var(--owner); }
+  .tag.cat-senior { background: rgba(176,88,32,0.1); color: var(--senior); }
+  .tag.city-tag { background: #f0f0f5; color: var(--muted); }
+
+  .card-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .contact-row svg {
+    width: 13px; height: 13px;
+    stroke: var(--muted);
+    flex-shrink: 0;
+  }
+  .contact-row a {
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .contact-row a:hover { text-decoration: underline; }
+
+  .card-notes {
+    margin-top: 10px;
+    padding: 8px 10px;
+    background: var(--cream);
+    border-left: 2px solid var(--gold);
+    border-radius: 0 6px 6px 0;
+    font-size: 11px;
+    color: var(--muted);
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  .no-results {
+    text-align: center;
+    padding: 80px 20px;
+    color: var(--muted);
+    grid-column: 1/-1;
+  }
+  .no-results span {
+    font-size: 40px;
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  /* ── LEGEND ── */
+  .legend {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    padding: 14px 18px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    align-items: center;
+  }
+  .legend-label { font-size: 12px; color: var(--muted); font-weight: 500; margin-right: 4px; }
+  .legend-item {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px; color: var(--text);
+  }
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 2px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    background: #fff;
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 32px 20px 24px; }
+    .controls { padding: 12px 16px; }
+    .directory-wrap { padding: 20px 16px 40px; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-badge">Alumni Network</div>
+  <h1>CITAACC <span>Business Directory</span></h1>
+  <div class="header-sub">Meet Attendees · 31st January 2026 · Chennai</div>
+  <div class="header-stats">
+    <div class="stat">
+      <div class="stat-num" id="total-stat">85</div>
+      <div class="stat-label">Attendees</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="company-stat">—</div>
+      <div class="stat-label">Companies</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">5</div>
+      <div class="stat-label">Decades</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">17</div>
+      <div class="stat-label">Cities</div>
+    </div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="search-wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+    <input type="text" id="search" placeholder="Search by name, company, designation…"/>
+  </div>
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="ceo">CEO</button>
+    <button class="filter-btn" data-filter="cxo">CXO</button>
+    <button class="filter-btn" data-filter="owner">Entrepreneur</button>
+    <button class="filter-btn" data-filter="senior">Senior Mgmt</button>
+    <button class="filter-btn" data-filter="withdetails">Has Details</button>
+  </div>
+  <select class="sort-select" id="sort">
+    <option value="name">Sort: Name</option>
+    <option value="year">Sort: Batch Year</option>
+    <option value="company">Sort: Company</option>
+  </select>
+</div>
+
+<div class="directory-wrap">
+  <div class="legend">
+    <span class="legend-label">Category:</span>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--ceo)"></div> CEO</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--cxo)"></div> CXO</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--owner)"></div> Entrepreneur</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--senior)"></div> Senior Management</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--other)"></div> Other / Not Specified</div>
+  </div>
+  <div class="results-count" id="count-label"></div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<footer>
+  CITAACC Meet · 31st January 2026 · For Internal Use Only
+</footer>
+
+<script>
+const people = [{"sno":1,"name":"Subramanian","email":"","year_passing":1978,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":2,"name":"Saravanaraja","email":"saravanarajaomalur@gmail.com","year_passing":1988,"mobile":"9884258266","company":"AI Expert Works - A Creative Studio","designation":"Managing Director","city":"Chennai","category":"Business Owner / Entrepreneur","linkedin":"","notes":""},{"sno":3,"name":"Velusamy","email":"","year_passing":1987,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":4,"name":"Karthik Swaminathan","email":"ksn1312@gmail.com","year_passing":1999,"mobile":"9600071313","company":"Tata Consultancy Services","designation":"Senior Delivery Manager","city":"Chennai","category":"Senior Management","linkedin":"https://www.linkedin.com/in/ksn1312","notes":"Also hold multiple consulting roles accross other organizations."},{"sno":5,"name":"Dhandapani","email":"","year_passing":null,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":6,"name":"Krishnamurthy TN","email":"","year_passing":null,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":7,"name":"Mariyappan","email":"a_mariyappan@yahoo.com","year_passing":1996,"mobile":"9100447625","company":"Oracle India","designation":"Product Management Director","city":"Hyderabad","category":"","linkedin":"https://www.linkedin.com/in/oramari/","notes":""},{"sno":8,"name":"Haribabu","email":"","year_passing":1990,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":9,"name":"Sridharan Balaiyan","email":"sridharanbalaiyan@gmail.com","year_passing":1990,"mobile":"9840987440","company":"Barry-Wehmiller International Pvt Limited","designation":"Director Sourcing","city":"Chennai","category":"Senior Management","linkedin":"https://www.linkedin.com/in/sridharan-balaiyan-5a65b310/","notes":""},{"sno":10,"name":"Karthikeyan SP","email":"","year_passing":1986,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":11,"name":"M.S.Deivandran","email":"cmd@swissgarnier.com","year_passing":1982,"mobile":"9884075967","company":"Swiss Garnier Group of companies","designation":"Chaiman and Managing Director","city":"","category":"","linkedin":"","notes":""},{"sno":12,"name":"Karnan Ramamurthy","email":"rkarnan@gmail.com","year_passing":1996,"mobile":"9840246995","company":"Vedic Homes","designation":"Partner","city":"Chennai","category":"Business Owner / Entrepreneur","linkedin":"","notes":""},{"sno":13,"name":"Raj Arun","email":"srajarun@gmail.com","year_passing":1996,"mobile":"9840111511","company":"VEDIC HOMES","designation":"MANAGING PARTNER","city":"CHENNAI","category":"Business Owner / Entrepreneur","linkedin":"","notes":""},{"sno":14,"name":"Venkatesh B","email":"balavenkatesh12@gmail.com","year_passing":2016,"mobile":"78453477793","company":"Mahindra & Mahindra","designation":"Assistant Manager","city":"","category":"","linkedin":"","notes":""},{"sno":15,"name":"NATARAJAN S","email":"natarajans66@gmail.com","year_passing":1988,"mobile":"9790976816","company":"Data Patterns India Ltd.","designation":"General Manager QAC","city":"Chennai","category":"Senior Management","linkedin":"","notes":"CIT88 Bees batch"},{"sno":16,"name":"Ramesh","email":"","year_passing":1983,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":17,"name":"Thaliravan","email":"","year_passing":2005,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":18,"name":"Pooja Prakash","email":"pooja1978.prakash@gmail.com","year_passing":1998,"mobile":"9840205230","company":"Dhwani music class","designation":"Music teacher","city":"Chennai","category":"Business Owner / Entrepreneur","linkedin":"","notes":""},{"sno":19,"name":"Muthukumar","email":"","year_passing":1995,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":21,"name":"Bharath Selvan Sukumaran","email":"sbselvan@yahoo.com","year_passing":1999,"mobile":"919840044209","company":"Infosys Limited","designation":"Principal Consultant","city":"Chennai","category":"Senior Management","linkedin":"https://www.linkedin.com/in/bharath-selvan-sukumaran-a187476","notes":"Mid-Senior Level. Looking for some opportunity to be an Entrepreneur"},{"sno":21,"name":"V t moorthy","email":"vtmoorthy41@gmail.com","year_passing":1962,"mobile":"9092024442","company":"Aditya Birla Group (Retired)","designation":"Advisor / Independent Director","city":"Chennai","category":"CEO","linkedin":"","notes":"50 years in Aditya Birla Group. Global experience across Thailand, Australia, China, Germany, Indonesia, India."},{"sno":22,"name":"AshokRaj Vadivelu","email":"ashokrajvadivelu@gmail.com","year_passing":1993,"mobile":"9884465595","company":"Intelizest","designation":"Co-Founder / CEO","city":"Chennai","category":"CEO","linkedin":"","notes":""},{"sno":22,"name":"K Dillibabu","email":"k.dillibabu@gmail.com","year_passing":2001,"mobile":"9940402299","company":"ESAB India Ltd","designation":"Senior Manager - Global Sourcing","city":"Chennai","category":"Senior Management","linkedin":"https://www.linkedin.com/in/dillibabu-k-68904739","notes":""},{"sno":24,"name":"Sriram","email":"","year_passing":1984,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":25,"name":"Kalillur Rahaman","email":"","year_passing":1996,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":26,"name":"Arul S","email":"","year_passing":1984,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":27,"name":"Alagar","email":"","year_passing":1982,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":28,"name":"Ramasevanam","email":"","year_passing":1985,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":29,"name":"Mahendran","email":"","year_passing":1992,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":30,"name":"Nadhiya","email":"","year_passing":2016,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":31,"name":"S Karthikeyan","email":"skarthik2006@hotmail.com","year_passing":1998,"mobile":"9940500288","company":"TVS Srichakra Ltd","designation":"Business Head - Off Highway Tyres","city":"Chennai","category":"Senior Management","linkedin":"","notes":""},{"sno":32,"name":"Babu RS","email":"","year_passing":1987,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":33,"name":"S.Kandavel","email":"kandavel13@gmail.com","year_passing":1978,"mobile":"9444053385","company":"Texspa Engineers","designation":"Managing Partner","city":"","category":"","linkedin":"","notes":""},{"sno":34,"name":"Rajamanikam","email":"","year_passing":1963,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":35,"name":"Rajendran Govindasamy","email":"cgr@phorotech.in","year_passing":1995,"mobile":"7708984523","company":"Phorotech Surfin (India) Pvt Ltd","designation":"Senior Vice President","city":"Chennai","category":"CXO (CTO / CFO / COO / CMO, etc.)","linkedin":"","notes":""},{"sno":36,"name":"Senthilkumaran","email":"","year_passing":1984,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":37,"name":"Gandhirajan","email":"","year_passing":1994,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":38,"name":"Rajkumar Suriyaprakash","email":"rajkumar@iecfabchem.in","year_passing":1987,"mobile":"9840088220","company":"IEC FABCHEM LIMITED / PRIMETECH Engg Pvt Ltd","designation":"Promoter-Director","city":"Chennai","category":"Business Owner / Entrepreneur","linkedin":"","notes":"CIT 1987 - Mechanical"},{"sno":39,"name":"Sagaya Louis","email":"","year_passing":1987,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":40,"name":"KAMBAN","email":"kambans@gmail.com","year_passing":1978,"mobile":"9444019540","company":"AQUATHERM ENGINEERING CONSULTANTS","designation":"Managing Director","city":"Chennai","category":"Business Owner / Entrepreneur","linkedin":"","notes":"Engineering Consultants in power plant. International business."},{"sno":41,"name":"Balamurugan","email":"","year_passing":1985,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":42,"name":"Soundara Pandiyan","email":"arun2806@yahoo.com","year_passing":1994,"mobile":"9444190036","company":"TNEB","designation":"Assistant Executive Engineer","city":"Chennai","category":"Senior Management","linkedin":"","notes":""},{"sno":43,"name":"Sankaranand","email":"","year_passing":1993,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":44,"name":"Sakthivelu","email":"","year_passing":1990,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":45,"name":"Dhanasekar B","email":"yoursdhansh@gmail.com","year_passing":2005,"mobile":"9976109541","company":"DTCC","designation":"Director IT","city":"","category":"","linkedin":"","notes":""},{"sno":46,"name":"Senthil","email":"","year_passing":2005,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":47,"name":"GANESALINGAM J","email":"ganeshling@gmail.com","year_passing":1993,"mobile":"9840967337","company":"CASAGRAND PREMIER BUILDER LTD","designation":"Senior Vice President & Zonal Director","city":"Chennai / Visakhapatnam","category":"Senior Management","linkedin":"https://www.linkedin.com/in/ganesalingam-jayaraman","notes":""},{"sno":48,"name":"Arunkumar","email":"","year_passing":1993,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":49,"name":"Thanakarthik Kumar","email":"thanakarthik@sustainabyte.ai","year_passing":2005,"mobile":"8377007638","company":"Sustainabyte Technologies Private Limited","designation":"Founder and CEO","city":"Chennai","category":"CEO","linkedin":"http://linkedin.com/in/thanakarthik-kumar-k-tk-8311a2a","notes":""},{"sno":50,"name":"Raja V","email":"","year_passing":null,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":51,"name":"Vijay Kulandaivel","email":"vijaykulandaivel@gmail.com","year_passing":1999,"mobile":"9629743939","company":"Genergy Building Systems / Curry Box Restaurants","designation":"Managing Director","city":"Chennai","category":"Business Owner / Entrepreneur","linkedin":"","notes":""},{"sno":52,"name":"Rajkumar Y","email":"yrajkumar29@gmail.com","year_passing":1999,"mobile":"9840976497","company":"The Indian Public School","designation":"Chief Operating Officer","city":"","category":"","linkedin":"","notes":""},{"sno":53,"name":"Suresh PN","email":"pnsuresh2020@gmail.com","year_passing":1985,"mobile":"9444018040","company":"PNS Investment Fin Services","designation":"Finance Consultant","city":"Chennai","category":"Business Owner / Entrepreneur","linkedin":"https://www.linkedin.com/in/suresh-pn-bab6341/","notes":""},{"sno":54,"name":"Ganeshan","email":"","year_passing":2009,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":55,"name":"Elango","email":"","year_passing":1988,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":56,"name":"S.M.K. Arul","email":"ARUL@POWERTECHCONTROLS.CO.IN","year_passing":1996,"mobile":"9444491343","company":"The Elite Traders","designation":"Managing Partner","city":"Chennai","category":"Business Owner / Entrepreneur","linkedin":"","notes":"Industrial Automation Products, Control Panel & Electrical Panel Materials."},{"sno":57,"name":"Thineshkumar","email":"","year_passing":1990,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":58,"name":"Rajendran Manickavasagam","email":"rajenmds@gmail.com","year_passing":1979,"mobile":"9840286855","company":"Kaavian Systems Private Limited","designation":"Managing Director","city":"","category":"","linkedin":"","notes":""},{"sno":59,"name":"Viswanathan","email":"","year_passing":null,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":60,"name":"Udayasankar","email":"Udaya.sankar@gmail.com","year_passing":1999,"mobile":"9444754625","company":"MICROSPARES","designation":"CEO","city":"Chennai","category":"Business Owner / Entrepreneur","linkedin":"https://www.linkedin.com/in/udaya-sankar-a6457536","notes":""},{"sno":61,"name":"Venkatesh Baskardoss","email":"","year_passing":1999,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":62,"name":"Sudharsan Srinivasan","email":"srisud@gmail.com","year_passing":1996,"mobile":"9791159426","company":"nStore Retech Private Limited","designation":"CoFounder & Chief Digital Officer","city":"","category":"","linkedin":"","notes":""},{"sno":63,"name":"Amrithanathan N","email":"amrithanathann@gmail.com","year_passing":1992,"mobile":"9962518971","company":"Eishaa Communication Systems Pvt Ltd","designation":"Co-Founder & Director","city":"Chennai","category":"Business Owner / Entrepreneur","linkedin":"https://in.linkedin.com/in/amrithanathan-narayanan-16a2552","notes":""},{"sno":64,"name":"Paul Naveen Raj J","email":"Paulnaveenraj@gmail.com","year_passing":2001,"mobile":"8220007731","company":"Cognizant Technology Solutions","designation":"Principal Cybersecurity Architect","city":"","category":"","linkedin":"","notes":""},{"sno":65,"name":"Devisree E","email":"devisreenaveen@gmail.com","year_passing":2002,"mobile":"8220007732","company":"Enterprise Portfolio Lead","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":66,"name":"Anitha","email":"","year_passing":null,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":67,"name":"Mu Venkatesen","email":"sales@solution2digital.com","year_passing":1989,"mobile":"9500045925","company":"Solution 2 Digital Technology","designation":"Head","city":"Chennai","category":"Business Owner / Entrepreneur","linkedin":"https://www.linkedin.com/in/venkatesenmu","notes":"Digital & IoT solutions for Banking and Manufacturing industries."},{"sno":68,"name":"Margabandu","email":"","year_passing":1981,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":69,"name":"MUNIYANDI M","email":"muniots@gmail.com","year_passing":1980,"mobile":"9444166085","company":"OhmTech Services","designation":"MEP Consultant & Detail Engineer","city":"Chennai","category":"Business Owner / Entrepreneur","linkedin":"","notes":"MEP consultancy for industrial projects. Govt. Registered Valuer for Plant & Machinery."},{"sno":70,"name":"Sudha Ganesh","email":"Sudhaganesh43@gmail.com","year_passing":1999,"mobile":"9500001825","company":"KANINI Software Solutions","designation":"Chief Transformation Officer","city":"Chennai","category":"CXO (CTO / CFO / COO / CMO, etc.)","linkedin":"https://www.linkedin.com/in/sudha-ganesh-2b478088","notes":""},{"sno":71,"name":"Angusamy V","email":"","year_passing":1992,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":72,"name":"Murugananthan","email":"","year_passing":1988,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":73,"name":"Rajvaradarajan","email":"","year_passing":null,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":74,"name":"Murugan S","email":"","year_passing":1988,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":75,"name":"Alagiri Srinivasan","email":"alagiri.s28@gmail.com","year_passing":1998,"mobile":"9840850593","company":"Celcom Solutions Global Pvt Ltd","designation":"COO","city":"","category":"","linkedin":"","notes":""},{"sno":76,"name":"Niranjan","email":"","year_passing":2016,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":77,"name":"Venkatasubharao","email":"","year_passing":1993,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":78,"name":"Senthilkannan","email":"","year_passing":1992,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":79,"name":"Raviramasamy","email":"","year_passing":1980,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":80,"name":"Manoharan Sakthivel","email":"","year_passing":1994,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":81,"name":"Ragul T","email":"ktsragul@gmail.com","year_passing":2016,"mobile":"7402156906","company":"HighOnSwift","designation":"Founder / CEO","city":"Chennai","category":"Business Owner / Entrepreneur","linkedin":"https://www.linkedin.com/in/ragul-kts/","notes":""},{"sno":82,"name":"S.SIVARAJAVEL","email":"ssivarajavel@gmail.com","year_passing":1998,"mobile":"9626252425","company":"SMART LEADERS IAS","designation":"Director","city":"Chennai","category":"Business Owner / Entrepreneur","linkedin":"","notes":""},{"sno":83,"name":"Premanand","email":"","year_passing":1993,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":84,"name":"Pandiyarajan","email":"","year_passing":null,"mobile":"","company":"","designation":"","city":"","category":"","linkedin":"","notes":""},{"sno":null,"name":"KANNAN K R","email":"krkannan73@gmail.com","year_passing":1996,"mobile":"9629603080","company":"Raadha Chemicals","designation":"Managing Director","city":"Rajapalayam","category":"Business Owner / Entrepreneur","linkedin":"","notes":""}];
+
+function getCatClass(cat) {
+  if (!cat) return 'other';
+  const c = cat.toLowerCase();
+  if (c === 'ceo') return 'ceo';
+  if (c.includes('cxo') || c.includes('cto') || c.includes('cfo') || c.includes('coo') || c.includes('cmo')) return 'cxo';
+  if (c.includes('business owner') || c.includes('entrepreneur')) return 'owner';
+  if (c.includes('senior')) return 'senior';
+  return 'other';
+}
+
+function getCatTag(cat) {
+  if (!cat) return null;
+  const c = cat.toLowerCase();
+  if (c === 'ceo') return { label: 'CEO', cls: 'cat-ceo' };
+  if (c.includes('cxo') || c.includes('cto') || c.includes('cfo') || c.includes('coo')) return { label: 'CXO', cls: 'cat-cxo' };
+  if (c.includes('business owner') || c.includes('entrepreneur')) return { label: 'Entrepreneur', cls: 'cat-owner' };
+  if (c.includes('senior')) return { label: 'Senior Mgmt', cls: 'cat-senior' };
+  return null;
+}
+
+function initials(name) {
+  return name.split(' ').slice(0,2).map(w => w[0]?.toUpperCase() || '').join('');
+}
+
+function cleanLinkedin(url) {
+  if (!url || ['nil', 'na', 'no', 'not active', '---'].includes(url.toLowerCase())) return null;
+  if (!url.startsWith('http')) return null;
+  return url;
+}
+
+function renderCard(p) {
+  const cls = getCatClass(p.category);
+  const catTag = getCatTag(p.category);
+  const li = cleanLinkedin(p.linkedin);
+  const hasDetails = p.company || p.email || p.mobile;
+
+  let contactsHtml = '';
+  if (p.mobile) {
+    contactsHtml += `<div class="contact-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.0 0.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.16 6.16l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      ${p.mobile}
+    </div>`;
+  }
+  if (p.email) {
+    contactsHtml += `<div class="contact-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      <a href="mailto:${p.email}">${p.email.toLowerCase()}</a>
+    </div>`;
+  }
+  if (li) {
+    contactsHtml += `<div class="contact-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      <a href="${li}" target="_blank" rel="noopener">LinkedIn Profile</a>
+    </div>`;
+  }
+
+  const notesHtml = p.notes ? `<div class="card-notes">${p.notes}</div>` : '';
+
+  const tagsHtml = [
+    catTag ? `<span class="tag ${catTag.cls}">${catTag.label}</span>` : '',
+    p.city ? `<span class="tag city-tag">📍 ${p.city}</span>` : '',
+  ].filter(Boolean).join('');
+
+  return `
+    <div class="card ${cls}" data-name="${p.name.toLowerCase()}" data-company="${(p.company||'').toLowerCase()}" data-designation="${(p.designation||'').toLowerCase()}" data-cat="${cls}" data-hasdetails="${hasDetails ? '1' : '0'}">
+      <div class="card-accent"></div>
+      <div class="card-header">
+        <div class="avatar">${initials(p.name)}</div>
+        <div class="card-name-wrap">
+          <div class="card-name">${p.name}</div>
+          ${p.year_passing ? `<div class="card-year">Class of ${p.year_passing}</div>` : ''}
+        </div>
+      </div>
+      <div class="card-body">
+        ${p.company ? `<div class="card-company">${p.company}</div>` : ''}
+        ${p.designation ? `<div class="card-designation">${p.designation}</div>` : ''}
+        ${tagsHtml ? `<div class="card-tags">${tagsHtml}</div>` : ''}
+        ${contactsHtml ? `<div class="card-contacts">${contactsHtml}</div>` : ''}
+        ${notesHtml}
+      </div>
+    </div>`;
+}
+
+const grid = document.getElementById('grid');
+const countLabel = document.getElementById('count-label');
+const searchInput = document.getElementById('search');
+const sortSelect = document.getElementById('sort');
+const filterBtns = document.querySelectorAll('.filter-btn');
+
+let activeFilter = 'all';
+let searchQ = '';
+let sortBy = 'name';
+
+// compute company count
+const uniqueCompanies = new Set(people.filter(p => p.company).map(p => p.company.toLowerCase()));
+document.getElementById('company-stat').textContent = uniqueCompanies.size;
+
+function getSortedFiltered() {
+  let list = [...people];
+
+  if (searchQ) {
+    list = list.filter(p => {
+      const q = searchQ.toLowerCase();
+      return p.name.toLowerCase().includes(q) ||
+             (p.company||'').toLowerCase().includes(q) ||
+             (p.designation||'').toLowerCase().includes(q) ||
+             (p.city||'').toLowerCase().includes(q);
+    });
+  }
+
+  if (activeFilter !== 'all') {
+    if (activeFilter === 'withdetails') {
+      list = list.filter(p => p.company || p.email || p.mobile);
+    } else {
+      list = list.filter(p => getCatClass(p.category) === activeFilter);
+    }
+  }
+
+  list.sort((a, b) => {
+    if (sortBy === 'name') return a.name.localeCompare(b.name);
+    if (sortBy === 'year') return (a.year_passing || 9999) - (b.year_passing || 9999);
+    if (sortBy === 'company') return (a.company || 'zzz').localeCompare(b.company || 'zzz');
+    return 0;
+  });
+
+  return list;
+}
+
+function render() {
+  const list = getSortedFiltered();
+  if (list.length === 0) {
+    grid.innerHTML = `<div class="no-results"><span>🔍</span>No results found. Try a different search or filter.</div>`;
+    countLabel.innerHTML = `Showing <strong>0</strong> of <strong>${people.length}</strong> attendees`;
+    return;
+  }
+  countLabel.innerHTML = `Showing <strong>${list.length}</strong> of <strong>${people.length}</strong> attendees`;
+  grid.innerHTML = list.map(renderCard).join('');
+}
+
+searchInput.addEventListener('input', e => { searchQ = e.target.value; render(); });
+sortSelect.addEventListener('change', e => { sortBy = e.target.value; render(); });
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.filter;
+    render();
+  });
+});
+
+render();
+</script>
+</body>
+</html>
